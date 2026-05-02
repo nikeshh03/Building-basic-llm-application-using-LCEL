@@ -1,3 +1,4 @@
+import os
 from langchain_openai import ChatOpenAI
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
@@ -12,7 +13,7 @@ def format_docs(docs):
 def get_rag_chain(retriver):
     
     llm = ChatOpenAI(
-                    openai_api_key = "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",
+                    openai_api_key = os.environ.get('OPENAI_API_KEY'),
                     model = 'openai/gpt-4o-mini',
                     base_url = 'https://openrouter.ai/api/v1'
     )

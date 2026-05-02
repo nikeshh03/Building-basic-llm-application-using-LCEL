@@ -1,4 +1,7 @@
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 #Embedding model
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"

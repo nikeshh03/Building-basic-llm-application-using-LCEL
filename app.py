@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
 import streamlit as st
 from ingest import load_pdf, split_documents, create_vectorstore
 from retriver import get_retriver
