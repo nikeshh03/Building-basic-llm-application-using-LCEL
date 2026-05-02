@@ -1,11 +1,16 @@
 from langchain_community.document_loaders import PyMuPDFLoader
-from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_classic.vectorstores import Chroma
 from langchain_classic.text_splitter import RecursiveCharacterTextSplitter
 import os
 from config import *
 
 def load_pdf(uploaded_files):
+
+    """
+    This function loads the multiple PDFs comming from streamlit and prepare them for the text spliting 
+    """
+
     documents = []
 
     for file in uploaded_files:
@@ -27,6 +32,10 @@ def load_pdf(uploaded_files):
     return documents
 
 def split_documents(documents):
+
+    """
+    This function splits the document into chunks using recursive text splitter
+    """
     
     splitter = RecursiveCharacterTextSplitter(
         chunk_size = CHUNK_SIZE,
@@ -37,6 +46,11 @@ def split_documents(documents):
     return splitter.split_documents(documents)
 
 def create_vectorstore(chunks):
+
+    """
+    This function creates vector store to store the chunks and vector embeddings created after splitting document
+    """
+
     embeddings = HuggingFaceEmbeddings(
         model_name = EMBEDDING_MODEL
     )
